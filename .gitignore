@@ -1,0 +1,10 @@
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+backend/db/mule.db
+backend/db/mule.db-shm
+backend/db/mule.db-wal
+frontend/dist/
+.env
+*.env
+.DS_Store

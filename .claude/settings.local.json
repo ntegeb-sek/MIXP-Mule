@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /Users/badruntege/Documents/Claude/Projects/NFT-Mobility-CRM/backend/db)",
+      "Bash(mkdir -p /Users/badruntege/Documents/Claude/Projects/NFT-Mobility-CRM/backend/middleware)",
+      "Bash(mkdir -p /Users/badruntege/Documents/Claude/Projects/NFT-Mobility-CRM/backend/routes)",
+      "Bash(mkdir -p /Users/badruntege/Documents/Claude/Projects/NFT-Mobility-CRM/frontend/src/pages)",
+      "Bash(mkdir -p /Users/badruntege/Documents/Claude/Projects/NFT-Mobility-CRM/frontend/src/components)"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: mule-crm
+    runtime: node
+    region: oregon           # change to frankfurt / singapore for latency
+    plan: starter            # $7/mo — has persistent disk support
+
+    buildCommand: |
+      npm install --prefix backend
+      npm install --prefix frontend
+      npm run build --prefix frontend
+      cp -r frontend/dist backend/frontend/dist
+
+    startCommand: node backend/db/seed.js && node backend/server.js
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DB_PATH
+        value: /var/data/mule.db
+      - key: JWT_SECRET
+        generateValue: true      # Render auto-generates a secure random value
+      - key: ALLOWED_ORIGIN
+        value: "*"               # Replace with your domain once you have one
+
+    disk:
+      name: mule-data
+      mountPath: /var/data
+      sizeGB: 1

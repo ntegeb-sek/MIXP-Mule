@@ -1,0 +1,22 @@
+version: '3.9'
+
+services:
+  mule-crm:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - mule-data:/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DB_PATH=/data/mule.db
+      # ⚠️  Change this secret before going live
+      - JWT_SECRET=${JWT_SECRET:-CHANGE_ME_BEFORE_GOING_LIVE}
+      # Optional: lock down allowed origin (e.g. https://crm.yourdomain.com)
+      - ALLOWED_ORIGIN=${ALLOWED_ORIGIN:-*}
+
+volumes:
+  mule-data:
+    driver: local
